@@ -3,6 +3,8 @@
 .SYNOPSIS
     Publishes packages on the static NuGet v3 feed: copies them on the share and writes the index files.
 .DESCRIPTION
+    Source, target and public address come from the parameters or, when left out, from feed.json next to the
+    script (see feed.sample.json).
     Without -Apply it only shows what it would do. Only the packages named in -Package are copied: the local feed
     also holds packages of other projects. A version already published is never replaced by different content.
     The indexes are rebuilt from the packages that are on the share.
@@ -15,14 +17,24 @@
 param(
     # Each as Id@Version.
     [string[]] $Package = @(),
-    [string] $Source = 'D:\Dev\NuGetLocalFeed',
-    [string] $Target = 'N:\',
-    [string] $BaseUrl = 'https://nuget.marcoparenzan.com',
+    # Folder with the .nupkg files to publish from.
+    [string] $Source,
+    # Root of the feed: the mapped share, or a folder to try it.
+    [string] $Target,
+    # Public address of the feed, written into the indexes.
+    [string] $BaseUrl,
     [switch] $Apply
 )
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+$settingsFile = Join-Path $PSScriptRoot 'feed.json'
+$settings = if (Test-Path -LiteralPath $settingsFile) { Get-Content -Raw -LiteralPath $settingsFile | ConvertFrom-Json }
+if (-not $Source) { $Source = $settings.source }
+if (-not $Target) { $Target = $settings.target }
+if (-not $BaseUrl) { $BaseUrl = $settings.baseUrl }
+if (-not $Target -or -not $BaseUrl) { throw 'Give -Target and -BaseUrl, or write them in feed.json (see feed.sample.json).' }
+if ($Package -and -not $Source) { throw 'Give -Source, or write source in feed.json.' }
 $BaseUrl = $BaseUrl.TrimEnd('/')
 if (-not (Test-Path -LiteralPath $Target)) { throw "The target $Target is not available: is the share mapped?" }
 $flat = Join-Path $Target 'v3' 'flatcontainer'

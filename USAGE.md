@@ -2,17 +2,7 @@
 
 ## Installation
 
-1. PowerShell 7 and the .NET 11 SDK.
-2. An Azure App Service (Windows) with an Azure Files share mounted at `\mounts\nuget`; the same share mapped on the PC (here `N:`).
-3. Deploy the web application:
-
-   ```powershell
-   dotnet publish src/NuGetFeed.Web -c Release -o <folder>
-   Compress-Archive <folder>\* NuGetFeed.zip
-   az webapp deploy -g <group> -n <app> --src-path NuGetFeed.zip --type zip
-   ```
-
-   If the command answers `403`, drag `NuGetFeed.zip` (the file, from Explorer) onto `https://<app scm host>/ZipDeployUI`.
+Follow [docs/AZURE.md](docs/AZURE.md): resources, mount, deployment, custom domain, mapped share and `feed.json`.
 
 ## Publish packages
 
@@ -21,7 +11,7 @@
 ./Publish-Feed.ps1 -Package 'Fabric.Rest@0.1.0-net11-preview.2' -Apply   # do it
 ```
 
-Only the named packages are copied, from `D:\Dev\NuGetLocalFeed` (`-Source`). Publishing is public. A published version cannot be
+Only the named packages are copied, from the source folder of `feed.json` (or `-Source`). Publishing is public. A published version cannot be
 replaced with another content: give the package a new version. Name the dependencies too.
 
 ## Use the feed
@@ -29,7 +19,7 @@ replaced with another content: give the package a new version. Name the dependen
 In the `nuget.config` of a solution:
 
 ```xml
-<add key="marcoparenzan" value="https://nuget.marcoparenzan.com/v3/index.json" />
+<add key="myfeed" value="https://nuget.example.com/v3/index.json" />
 ```
 
 ## Try it on the PC

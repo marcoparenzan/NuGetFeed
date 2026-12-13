@@ -6,5 +6,6 @@
   library tests; `dotnet package search` and `dotnet add package` work.
 - Not verified: browsing from Visual Studio.
 - A search returns every package, whatever the text.
+- [docs/AZURE.md](docs/AZURE.md) was not run from start to end: the resources of the first instance were created before the guide was written.
 - The packages have no symbols, README or licence file beyond what their `.nupkg` holds.
 - The script has no way to unlist or remove a version.

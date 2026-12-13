@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-PC: Publish-Feed.ps1 ──► share "nuget" (N:) ◄── mounted at \mounts\nuget ── App Service: NuGetFeed.Web ──► NuGet clients
+PC: Publish-Feed.ps1 ──► share "nuget" (mapped drive) ◄── mounted at \mounts\nuget ── App Service: NuGetFeed.Web ──► NuGet clients
 ```
 
 Files on the share:

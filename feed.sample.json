@@ -1,0 +1,5 @@
+{
+  "source": "C:\\packages",
+  "target": "N:\\",
+  "baseUrl": "https://<app>.azurewebsites.net"
+}
